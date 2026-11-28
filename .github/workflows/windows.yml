@@ -16,7 +16,7 @@ jobs:
       - uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
-          update: true
+          update: false
           install: >-
             mingw-w64-ucrt-x86_64-gtk3
             mingw-w64-ucrt-x86_64-python
@@ -30,9 +30,6 @@ jobs:
             mingw-w64-ucrt-x86_64-gst-plugin-gtk
             mingw-w64-ucrt-x86_64-ffmpeg
             mingw-w64-ucrt-x86_64-adwaita-icon-theme
-
-      - name: Python dependencies (opsional)
-        run: python -m pip install --no-input faster-whisper opencv-python-headless rembg onnxruntime || echo "AI deps dilewati"
 
       - name: Engine selftest
         run: python klip.py --selftest
