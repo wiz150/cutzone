@@ -19,18 +19,10 @@ gi.require_version("Gst", "1.0")
 gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import Gdk, GdkPixbuf, GObject, Gst, Gtk, GLib
 
-FF = "/home/dana/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg"
-FP = "/home/dana/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffprobe"
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+from paths import (FF, FP, FONT, FONTS, PROJECT_FILE, SHORTCUT_FILE,
+                   TEMPLATE_DIR, THUMB_DIR, DATA_DIR, RECENT_FILE, QUEUE_FILE)
+
 W, H, FPS = 1280, 720, 30
-PROJECT_FILE = os.path.expanduser("~/klip-editor/project.json")
-SHORTCUT_FILE = os.path.expanduser("~/klip-editor/shortcuts.json")
-TEMPLATE_DIR = os.path.expanduser("~/klip-editor/templates")
-FONTS = {
-    "DejaVu Sans": FONT,
-    "DejaVu Serif": "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
-    "DejaVu Mono": "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
-}
 COLOR_FILTERS = {
     "Asli": "",
     "Cerah": "eq=brightness=0.06:contrast=1.12:saturation=1.10",
@@ -106,7 +98,7 @@ def interp_expr(keyframes, field, default, var="t", ease=None):
 
 def remove_background_image(path):
     from rembg import remove
-    folder = os.path.expanduser("~/klip-editor/thumbs")
+    folder = THUMB_DIR
     os.makedirs(folder, exist_ok=True)
     dest = os.path.join(folder, "nobg_" +
                         hashlib.md5(path.encode()).hexdigest()[:12] + ".png")
@@ -856,7 +848,7 @@ class Timeline(Gtk.DrawingArea):
         key = (c["path"], round(float(c["start"]), 1))
         if key in self.thumbs:
             return self.thumbs[key]
-        folder = os.path.expanduser("~/klip-editor/thumbs")
+        folder = THUMB_DIR
         os.makedirs(folder, exist_ok=True)
         name = hashlib.md5((key[0] + str(key[1])).encode()).hexdigest()[:12]
         image = os.path.join(folder, name + ".png")
@@ -1081,7 +1073,7 @@ class Timeline(Gtk.DrawingArea):
         key = (path, "wave")
         if key in self.thumbs:
             return self.thumbs[key]
-        folder = os.path.expanduser("~/klip-editor/thumbs")
+        folder = THUMB_DIR
         os.makedirs(folder, exist_ok=True)
         name = "wave_" + hashlib.md5(path.encode()).hexdigest()[:12] + ".png"
         image = os.path.join(folder, name)
@@ -2159,7 +2151,7 @@ class App:
             d.destroy()
 
     def show_recent(self, *_):
-        path = os.path.expanduser("~/klip-editor/recent.json")
+        path = RECENT_FILE
         recent = []
         if os.path.isfile(path):
             try:
@@ -2342,7 +2334,7 @@ class App:
             return
         ov = self.overlays[i]
         self.status.set_text("Menghapus latar video (bisa lama)...")
-        out = os.path.expanduser("~/klip-editor/thumbs/bgremoved.webm")
+        out = os.path.join(THUMB_DIR, "bgremoved.webm")
         try:
             _, count = remove_background_video(ov["path"], out, max_frames=45)
             self.push_undo()
@@ -2369,7 +2361,7 @@ class App:
 
     def add_to_queue(self, *_):
         path = PROJECT_FILE
-        q = os.path.expanduser("~/klip-editor/queue.json")
+        q = QUEUE_FILE
         try:
             with open(q, encoding="utf-8") as fh:
                 items = json.load(fh)
@@ -2382,7 +2374,7 @@ class App:
         self.status.set_text("Proyek masuk antrean render")
 
     def run_queue(self, *_):
-        q = os.path.expanduser("~/klip-editor/queue.json")
+        q = QUEUE_FILE
         try:
             with open(q, encoding="utf-8") as fh:
                 items = json.load(fh)
@@ -2624,7 +2616,7 @@ class App:
             self.ttree.get_selection().select_path(Gtk.TreePath.new_from_string("0"))
 
     def _remember(self, path):
-        rec = os.path.expanduser("~/klip-editor/recent.json")
+        rec = RECENT_FILE
         try:
             with open(rec, encoding="utf-8") as fh:
                 data = json.load(fh)

@@ -3,7 +3,9 @@ import os
 import subprocess
 import tempfile
 
-DOWNLOAD_ROOT = os.path.expanduser("~/klip-editor/models")
+from paths import MODELS_DIR
+
+DOWNLOAD_ROOT = MODELS_DIR
 _MODELS = {}
 
 
