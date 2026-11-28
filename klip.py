@@ -502,7 +502,7 @@ def build_plan(clips, texts, music, music_vol, xfade, text_dir,
                    {"t": st + 0.6, "scale": 1, "opacity": 1}]
         size_arg = (f"({size}*{interp_expr(kfs, 'scale', 1)})" if kfs
                     else str(size))
-        opts = (f"fontfile={font}:textfile={esc(path)}:"
+        opts = (f"fontfile={esc(font)}:textfile={esc(path)}:"
                 f"enable=between(t\\,{st:.3f}\\,{end:.3f}):"
                 f"fontsize={size_arg}:fontcolor={color}:"
                 f"box=1:boxcolor=black@0.45")
