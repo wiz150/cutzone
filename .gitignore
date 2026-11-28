@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+models/
+thumbs/
+va-local/
+*.png
+project.json*
+recent.json
+queue.json
+shortcuts.json
+*.log

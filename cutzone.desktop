@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CutZone Editor
+Comment=CutZone - editor video lokal
+Exec=/home/dana/cutzone/.venv/bin/python /home/dana/cutzone/cutzone.py
+Icon=video-x-generic
+Terminal=false
+Categories=AudioVideo;Video;
+MimeType=application/x-klip-project;

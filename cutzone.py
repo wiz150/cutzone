@@ -1,0 +1,1 @@
+/home/dana/klip-editor/klip.py
