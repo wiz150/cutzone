@@ -70,6 +70,11 @@ def esc(text):
     return text
 
 
+def esc_path(path):
+    """Path untuk filtergraph: slash maju + escape drive colon dua backslash."""
+    return path.replace("\\", "/").replace(":", "\\\\:")
+
+
 C = "\\,"
 
 
@@ -314,7 +319,7 @@ def build_plan(clips, texts, music, music_vol, xfade, text_dir,
         if hdr:
             vf += ",tonemap=tonemap=hable:desat=0,format=yuv420p10le"
         if c.get("lut") and os.path.isfile(c["lut"]):
-            vf += f",lut3d=file={esc(c['lut'].replace(chr(92), '/'))}"
+            vf += f",lut3d=file={esc_path(c['lut'])}"
         ck = c.get("color_kfs", [])
         if ck:
             vf += (f",eq=brightness={interp_expr(ck, 'brightness', 0)}:"
@@ -502,7 +507,7 @@ def build_plan(clips, texts, music, music_vol, xfade, text_dir,
                    {"t": st + 0.6, "scale": 1, "opacity": 1}]
         size_arg = (f"({size}*{interp_expr(kfs, 'scale', 1)})" if kfs
                     else str(size))
-        opts = (f"fontfile={esc(font)}:textfile={esc(path)}:"
+        opts = (f"fontfile={esc_path(font)}:textfile={esc_path(path)}:"
                 f"enable=between(t\\,{st:.3f}\\,{end:.3f}):"
                 f"fontsize={size_arg}:fontcolor={color}:"
                 f"box=1:boxcolor=black@0.45")
