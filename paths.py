@@ -39,11 +39,11 @@ FP = find_bin("ffprobe")
 if WIN:
     windir = os.environ.get("WINDIR", r"C:\Windows")
     fonts = os.path.join(windir, "Fonts")
-    FONT = os.path.join(fonts, "arial.ttf")
+    FONT = os.path.join(fonts, "arial.ttf").replace("\\", "/")
     FONTS = {
         "Arial": FONT,
-        "Segoe UI": os.path.join(fonts, "segoeui.ttf"),
-        "Consolas": os.path.join(fonts, "consola.ttf"),
+        "Segoe UI": os.path.join(fonts, "segoeui.ttf").replace("\\", "/"),
+        "Consolas": os.path.join(fonts, "consola.ttf").replace("\\", "/"),
     }
 else:
     FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"

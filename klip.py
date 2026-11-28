@@ -314,7 +314,7 @@ def build_plan(clips, texts, music, music_vol, xfade, text_dir,
         if hdr:
             vf += ",tonemap=tonemap=hable:desat=0,format=yuv420p10le"
         if c.get("lut") and os.path.isfile(c["lut"]):
-            vf += f",lut3d=file={esc(c['lut'])}"
+            vf += f",lut3d=file={esc(c['lut'].replace(chr(92), '/'))}"
         ck = c.get("color_kfs", [])
         if ck:
             vf += (f",eq=brightness={interp_expr(ck, 'brightness', 0)}:"
@@ -488,7 +488,7 @@ def build_plan(clips, texts, music, music_vol, xfade, text_dir,
         path = os.path.join(text_dir, f"t{j}.txt")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(t["text"])
-        font = FONTS.get(t.get("font", "DejaVu Sans"), FONT)
+        font = FONTS.get(t.get("font", "DejaVu Sans"), FONT).replace("\\", "/")
         size = int(t.get("size", 44))
         color = t.get("color", "#ffffff")
         kfs = t.get("keyframes", [])
