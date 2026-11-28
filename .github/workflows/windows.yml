@@ -16,7 +16,7 @@ jobs:
       - uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
-          update: false
+          update: true
           install: >-
             mingw-w64-ucrt-x86_64-gtk3
             mingw-w64-ucrt-x86_64-python
