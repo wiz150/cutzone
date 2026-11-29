@@ -1,0 +1,10 @@
+CutZone - editor video lokal (https://github.com/wiz150/cutzone)
+
+Kode aplikasi CutZone dirilis di bawah MIT License.
+
+Installer Windows membundling runtime MSYS2 UCRT64 (Python, GTK3, GStreamer,
+ffmpeg, dan pustaka terkait). Masing-masing pustaka pihak ketiga memiliki
+lisensi sendiri; rincian lisensi dapat ditemukan di folder runtime\share\licenses
+di dalam instalasi.
+
+TIDAK ADA JAMINAN. Pakai pada risiko sendiri.

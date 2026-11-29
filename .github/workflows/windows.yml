@@ -34,3 +34,23 @@ jobs:
 
       - name: GUI smoke
         run: python gui_smoke.py
+
+      - name: Stage portable runtime
+        run: |
+          mkdir -p stage/runtime stage/app
+          cp -r /ucrt64/bin /ucrt64/lib /ucrt64/share /ucrt64/etc stage/runtime/ 2>/dev/null || true
+          cp klip.py caption.py paths.py README.md stage/app/
+          cp installer/cutzone.bat stage/
+
+      - name: Compile installer
+        shell: pwsh
+        run: |
+          $iscc = @("C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) { throw "Inno Setup tidak ditemukan" }
+          & $iscc installer\cutzone.iss
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CutZone-Setup
+          path: installer/Output/CutZone-Setup.exe
+          if-no-files-found: error

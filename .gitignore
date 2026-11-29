@@ -10,3 +10,5 @@ recent.json
 queue.json
 shortcuts.json
 *.log
+stage/
+installer/Output/
