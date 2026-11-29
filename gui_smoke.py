@@ -8,7 +8,7 @@ import time
 
 sys.stdout.reconfigure(line_buffering=True)
 
-sys.path.insert(0, "/home/dana/klip-editor")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
@@ -292,7 +292,7 @@ def finish():
     # thumbnail klip
     pix = app.timeline.thumb(app.clips[0])
     assert pix is None or hasattr(pix, "get_width")
-    thumbs = os.path.expanduser("~/klip-editor/thumbs")
+    thumbs = klip.THUMB_DIR
     assert any(f.endswith(".png") for f in os.listdir(thumbs))
     print("PREVIEW TEXT DRAG/THUMB OK")
 
@@ -398,7 +398,7 @@ def finish():
     app.on_key(app.win, Ev(Gdk.keyval_from_name("k")))
     assert len(app.clips) == n_clip + 1
     app.shortcuts["split"] = "s"
-    with open(os.path.expanduser("~/klip-editor/recent.json"), encoding="utf-8") as fh:
+    with open(klip.RECENT_FILE, encoding="utf-8") as fh:
         assert any(vpath in x for x in json.load(fh))
     app.ttree.get_selection().select_path(Gtk.TreePath.new_from_string("0"))
     app.chk_outline.set_active(True)
