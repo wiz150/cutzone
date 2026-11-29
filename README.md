@@ -32,7 +32,7 @@ Auto-caption butuh venv ini (faster-whisper). Model `tiny` sudah terunduh di `~/
 - Preview klip, preview realtime potongan, **Live FX** (efek dirender langsung ke preview lewat GStreamer appsrc), atau preview penuh hasil edit (proxy 640x360), dengan slider scrub dan pegangan teks yang bisa digeser langsung di preview
 - Ekspor MP4 / WebM / GIF / MP3, preset 1280x720 / 1920x1080 / 1080x1920 / 1080x1080, CRF/bitrate manual, HDR tone-map ke H.264 10-bit, progress bar dengan ETA dan tombol Batal, batch export dan antrean render
 
-Installer Windows: https://github.com/wiz150/cutzone/actions/runs/46227107963/artifacts/15297145048 (artefak `CutZone-Setup.zip`, berisi `CutZone-Setup.exe`, ~333 MB). Artefak GitHub biasanya kedaluwarsa setelah ~90 hari.
+Installer Windows (permanen): https://github.com/wiz150/cutzone/releases/tag/v1.0.0 — unduh `CutZone-Setup.exe` (~318 MB).
 
 ## Windows
 
