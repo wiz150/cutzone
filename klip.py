@@ -634,9 +634,18 @@ def selftest():
         except Exception:
             return False
     has_rembg, has_cv2 = have("rembg"), have("cv2")
+    def cp(msg):
+        print("CHECKPOINT " + msg, flush=True)
+    def watchdog():
+        time.sleep(900)
+        print("WATCHDOG selftest timeout", flush=True)
+        os._exit(4)
+    threading.Thread(target=watchdog, daemon=True).start()
+    cp("start")
     tmp = tempfile.mkdtemp(prefix="klip-test-")
     a, b, out = (os.path.join(tmp, x) for x in ("a.mp4", "b.mp4", "out.mp4"))
     base = [FF, "-y", "-v", "error"]
+    cp("generate clips")
     subprocess.run(base + ["-f", "lavfi", "-i", "testsrc=size=320x180:rate=15:d=2",
                            "-f", "lavfi", "-i", "sine=frequency=440:duration=2",
                            "-c:v", "libx264", "-c:a", "aac", "-shortest", a], check=True)
@@ -650,6 +659,7 @@ def selftest():
     texts = [{"text": "Halo: Dunia, bro's", "start": 0.5, "duration": 1, "pos": "Bawah"}]
     with tempfile.TemporaryDirectory(prefix="klip-txt-") as td:
         args, total = build_plan(clips, texts, None, 0.3, 0.4, td)
+        cp("render basic")
         render(args, out)
     got = probe(out)
     assert abs(got["duration"] - 3.6) < 0.6, got
@@ -662,6 +672,7 @@ def selftest():
     with tempfile.TemporaryDirectory(prefix="klip-txt-") as td:
         args, total = build_plan(clips[:1], [], music, 0.4, 0, td,
                                  music_fade=(0.2, 0.2))
+        cp("render music")
         render(args, solo)
     assert abs(probe(solo)["duration"] - 2) < 0.4, probe(solo)
 
@@ -680,6 +691,7 @@ def selftest():
     with tempfile.TemporaryDirectory(prefix="klip-txt-") as td:
         args, total = build_plan(fancy_clips, fancy_texts, None, 0.3, 0.3, td,
                                  size=(640, 360), transition="wipeleft")
+        cp("render fancy")
         render(args, fancy)
     fp = probe(fancy)
     fs = json.loads(subprocess.check_output(
@@ -703,6 +715,7 @@ def selftest():
                                       "opacity": 0.3},
                                      {"t": 1.5, "x": 300, "y": 100,
                                       "scale": 0.4, "opacity": 1.0}]}])
+        cp("render heavy")
         render(args, heavy)
     hp = probe(heavy)
     assert abs(hp["duration"] - 2) < 0.4, hp
@@ -721,6 +734,7 @@ def selftest():
                        "y": 10, "scale": 0.3, "opacity": 1,
                        "chroma": "0x00FF00"}],
             normalize_music=True)
+        cp("render fx")
         render(args, fx)
     assert probe(fx)["has_audio"]
     with tempfile.TemporaryDirectory(prefix="klip-txt-") as td:
@@ -746,7 +760,9 @@ def selftest():
         assert "-loop" in args and "stiker.png" in joined
         args2, total = build_plan(prepared, [], None, 0.3, 0, td,
                                   size=(320, 180))
+        cp("render stab")
         render(args2, os.path.join(td, "stab.mp4"))
+        cp("render formats")
         for ext, fmt in (("mp3", "mp3"), ("gif", "gif"), ("webm", "webm")):
             a3, _ = build_plan(clips[:1], [], None, 0.3, 0, td,
                                size=(320, 180), fmt=fmt)
@@ -767,6 +783,7 @@ def selftest():
             [{"text": "Aman", "start": 0, "duration": 1, "pos": "Bawah",
               "outline": True, "safe": True}], None, 0.3, 0, td,
             size=(320, 180))
+        cp("render graded")
         render(args, graded)
     assert probe(graded)["has_audio"]
     spng = os.path.join(tmp, "stiker2.png")
@@ -802,6 +819,7 @@ def selftest():
         joined = " ".join(str(x) for x in args)
         assert "pan=stereo" in joined and "compand" in joined
         assert "eq=brightness" in joined and "-crf" in args
+        cp("render pan")
         render(args, os.path.join(td, "pan.mp4"))
         bgout = os.path.join(td, "nobg.webm")
         if has_rembg and has_cv2:
@@ -823,6 +841,7 @@ def selftest():
         hdr_args, _ = build_plan(clips[:1], [], None, 0.3, 0, td,
                                  size=(320, 180), hdr=True)
         assert "libx264" in hdr_args and "yuv420p10le" in hdr_args
+        cp("render hdr")
         render(hdr_args, os.path.join(td, "hdr.mp4"))
         if has_cv2:
             many = track_objects_video(moving, 0,
