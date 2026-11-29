@@ -32,6 +32,10 @@ Auto-caption butuh venv ini (faster-whisper). Model `tiny` sudah terunduh di `~/
 - Preview klip, preview realtime potongan, **Live FX** (efek dirender langsung ke preview lewat GStreamer appsrc), atau preview penuh hasil edit (proxy 640x360), dengan slider scrub dan pegangan teks yang bisa digeser langsung di preview
 - Ekspor MP4 / WebM / GIF / MP3, preset 1280x720 / 1920x1080 / 1080x1920 / 1080x1080, CRF/bitrate manual, HDR tone-map ke H.264 10-bit, progress bar dengan ETA dan tombol Batal, batch export dan antrean render
 
+## Windows
+
+Verifikasi hosted CI: https://github.com/wiz150/cutzone/actions/runs/46225988591 — **success** (`windows-latest`, MSYS2 UCRT64). Engine selftest dan GUI smoke keduanya hijau di Windows asli. Cara pasang manual: MSYS2 UCRT64 + paket `gtk3`, `python`, `python-gobject`, `python-cairo`, `gstreamer`, `gst-plugins-base/good/bad`, `gst-plugin-gtk`, `ffmpeg`, `adwaita-icon-theme`; lalu `python klip.py`. Data disimpan di `%APPDATA%\CutZone`. Fitur AI (Whisper/rembg/OpenCV) dilewati di CI karena wheel Python 3.14 tidak tersedia — di Windows dengan Python 3.11/3.12 bisa dipasang manual.
+
 ## Uji
 
 - `~/cutzone/.venv/bin/python ~/cutzone/cutzone.py --selftest` - render uji tanpa GUI
