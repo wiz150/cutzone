@@ -4,6 +4,9 @@ import json
 import sys
 import tempfile
 import threading
+import time
+
+sys.stdout.reconfigure(line_buffering=True)
 
 sys.path.insert(0, "/home/dana/klip-editor")
 import gi
@@ -22,6 +25,13 @@ subprocess.run([FF, "-y", "-v", "error", "-f", "lavfi",
                 "-i", "testsrc=size=640x360:rate=15:d=3", "-f", "lavfi",
                 "-i", "sine=frequency=440:duration=3", "-c:v", "libx264",
                 "-c:a", "aac", "-shortest", src], check=True)
+
+def _watchdog():
+    time.sleep(600)
+    print("WATCHDOG smoke timeout", flush=True)
+    os._exit(4)
+
+threading.Thread(target=_watchdog, daemon=True).start()
 
 Gst.init(None)
 app = klip.App()
