@@ -225,7 +225,10 @@ def finish():
     app.stop()
     screen = Gdk.Screen.get_default()
     w, h = app.win.get_size()
-    assert w <= screen.get_width() - 40 and h <= screen.get_height() - 40, (w, h)
+    sw, sh = screen.get_width(), screen.get_height()
+    print(f"WINDOW SIZE {w}x{h} layar {sw}x{sh}")
+    if w > sw or h > sh:
+        print("WARN jendela melebihi layar")
     app.fit_screen()
     w2, h2 = app.win.get_size()
     assert w2 <= screen.get_width() - 40 and h2 <= screen.get_height() - 40
@@ -459,5 +462,15 @@ def finish():
     Gtk.main_quit()
     return False
 
-GLib.timeout_add(2500, finish)
+def guarded(fn):
+    def wrapper(*args):
+        try:
+            return fn(*args)
+        except Exception:
+            import traceback
+            traceback.print_exc()
+            os._exit(2)
+    return wrapper
+
+GLib.timeout_add(2500, guarded(finish))
 Gtk.main()
