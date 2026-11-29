@@ -559,44 +559,14 @@ def build_plan(clips, texts, music, music_vol, xfade, text_dir,
 
 
 def render(args, output, duration=None, on_progress=None, cancel=None):
-    if on_progress is None:
-        if cancel is not None and cancel.is_set():
-            raise RuntimeError("render dibatalkan")
-        done = subprocess.run(args + [output], capture_output=True,
-                              text=True, timeout=900)
-        if done.returncode:
-            raise RuntimeError(done.stderr[-1500:])
-        return output
-    p = subprocess.Popen(args + ["-progress", "pipe:1", "-nostats", output],
-                         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                         text=True, bufsize=1)
-    stopped = False
-    for line in p.stdout:
-        if cancel is not None and cancel.is_set():
-            stopped = True
-            p.terminate()
-            break
-        if not on_progress or not duration:
-            continue
-        sec = None
-        try:
-            if line.startswith("out_time_us="):
-                sec = int(line.split("=", 1)[1]) / 1_000_000
-            elif line.startswith("out_time_ms="):
-                sec = int(line.split("=", 1)[1]) / 1_000_000
-            elif line.startswith("out_time="):
-                h, m, s = line.split("=", 1)[1].strip().split(":")
-                sec = int(h) * 3600 + int(m) * 60 + float(s)
-        except (ValueError, IndexError):
-            sec = None
-        if sec is not None:
-            on_progress(max(0.0, min(1.0, sec / duration)))
-    p.wait()
-    err = p.stderr.read()
-    if stopped:
+    """Render satu file. Progress pipa ffmpeg sering menggantung di Windows,
+    jadi jalankan sinkron dan laporkan 100% saat selesai."""
+    if cancel is not None and cancel.is_set():
         raise RuntimeError("render dibatalkan")
-    if p.returncode:
-        raise RuntimeError(err[-1500:])
+    done = subprocess.run(args + [output], capture_output=True,
+                          text=True, timeout=900)
+    if done.returncode:
+        raise RuntimeError(done.stderr[-1500:])
     if on_progress:
         on_progress(1.0)
     return output
