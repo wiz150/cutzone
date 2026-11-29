@@ -315,7 +315,7 @@ def build_plan(clips, texts, music, music_vol, xfade, text_dir,
         if c.get("stabilize"):
             vf += ",deshake"
         if c.get("_trf"):
-            vf += f",vidstabtransform=input={c['_trf']}:smoothing=10"
+            vf += f",vidstabtransform=input={esc_path(c['_trf'])}:smoothing=10"
         if hdr:
             vf += ",tonemap=tonemap=hable:desat=0,format=yuv420p10le"
         if c.get("lut") and os.path.isfile(c["lut"]):
@@ -611,7 +611,8 @@ def prepare_stabilization(clips, td):
             continue
         trf = os.path.join(td, f"stab{i}.trf")
         subprocess.run([FF, "-y", "-v", "error", "-i", c["path"],
-                        "-vf", f"vidstabdetect=result={trf}:shakiness=5",
+                        "-vf", "vidstabdetect=result=" + esc_path(trf) +
+                        ":shakiness=5",
                         "-f", "null", "-"], capture_output=True)
         out.append(dict(c, _trf=trf if os.path.isfile(trf) else ""))
     return out
