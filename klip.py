@@ -559,6 +559,14 @@ def build_plan(clips, texts, music, music_vol, xfade, text_dir,
 
 
 def render(args, output, duration=None, on_progress=None, cancel=None):
+    if on_progress is None:
+        if cancel is not None and cancel.is_set():
+            raise RuntimeError("render dibatalkan")
+        done = subprocess.run(args + [output], capture_output=True,
+                              text=True, timeout=900)
+        if done.returncode:
+            raise RuntimeError(done.stderr[-1500:])
+        return output
     p = subprocess.Popen(args + ["-progress", "pipe:1", "-nostats", output],
                          stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                          text=True, bufsize=1)
