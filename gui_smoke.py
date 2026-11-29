@@ -75,6 +75,7 @@ print("AUTOSTART LOAD OK")
 
 # properti teks: font/ukuran/warna/animasi/offset dan drag posisi
 app.ttree.get_selection().select_path(Gtk.TreePath.new_from_string("0"))
+font_name = list(klip.FONTS)[1]
 app.font_combo.set_active(1)
 app.spin_tsize.set_value(36)
 rgba = Gdk.RGBA()
@@ -84,7 +85,7 @@ app.anim_combo.set_active(1)
 app.spin_xoff.set_value(25)
 app.on_text_prop()
 t = app.current_text()
-assert t and t["font"] == "DejaVu Serif" and t["size"] == 36
+assert t and t["font"] == font_name and t["size"] == 36
 assert t["anim"] == "Fade" and t["xoff"] == 25 and t["color"] == "#ff0000"
 
 class MEv:
