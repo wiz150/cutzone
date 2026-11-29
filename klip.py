@@ -858,7 +858,7 @@ class Timeline(Gtk.DrawingArea):
                            [Gtk.TargetEntry.new("text/uri-list", 0, 0)],
                            Gdk.DragAction.COPY)
         self.connect("drag-data-received", self.on_drop)
-        self.set_size_request(700, self.RULER_H + 5 * self.ROW_H)
+        self.set_size_request(320, self.RULER_H + 5 * self.ROW_H)
 
     def x_for(self, t):
         return self.LABEL_W + t * self.zoom
